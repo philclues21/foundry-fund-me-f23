@@ -1,66 +1,59 @@
-## Foundry
+## 🧠 Overview
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+**FundMe** is a simple decentralized application (dApp) that allows:
+- Users to fund the contract with a minimum amount (in USD via price feeds)
+- The owner to withdraw the collected funds
+- Integration with Chainlink Price Feeds for real-world ETH → USD conversion
 
-Foundry consists of:
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+This project uses:
+- Solidity basics & best practices
+- Foundry testing and scripting
+- Price feed oracles
+- Access control & modifiers
+- Deployment pipelines
 
-## Documentation
+## 🚀 Technologies
 
-https://book.getfoundry.sh/
+| Category | Tool |
+|----------|------|
+| Language | Solidity |
+| Framework | Foundry |
+| Testing | Forge |
+| Oracles | Chainlink Price Feeds |
+| Deployment | Foundry Scripts |
 
-## Usage
+---
 
-### Build
+## ✅ Features
 
-```shell
-$ forge build
-```
+- ⛓️ **Decentralized fund collection**
+- 💰 Minimum ETH contribution (based on USD via oracle)
+- 🔐 Owner-only withdrawal
+- 🧪 Comprehensive unit tests
+- 📈 Price feed integration
 
-### Test
+Usage
+🧾 Interacting with Contract
 
-```shell
-$ forge test
-```
+After deployment, you can:
 
-### Format
+🟢 Call fund() with ETH
 
-```shell
-$ forge fmt
-```
+👤 Only the contract deployer can call withdraw()
 
-### Gas Snapshots
+Example:
 
-```shell
-$ forge snapshot
-```
+forge script script/FundMe.s.sol --fork-url <RPC_URL> --broadcast
 
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+Project Structure
+├── src/
+│   ├── FundMe.sol
+│   └── HelperConfig.sol
+├── test/
+│   ├── FundMe.t.sol
+│   └── HelperConfig.t.sol
+├── script/
+│   └── FundMe.s.sol
+├── foundry.toml
+├── README.md
